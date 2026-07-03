@@ -1,0 +1,15 @@
+/* Global shell styles. The game component carries its own styles inline. */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background: #0b3d63;
+  overscroll-behavior: none; /* stop pull-to-refresh interrupting drags on mobile */
+}
+
+* {
+  -webkit-tap-highlight-color: transparent; /* no grey tap flash on iOS */
+}

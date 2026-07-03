@@ -1,0 +1,269 @@
+{
+  "$schema": "dolphin-rescue asset manifest v1",
+  "generatedAt": "2026-07-02T17:37:06Z",
+  "notes": [
+    "This manifest is the source of truth for every visual/audio asset in Dolphin Rescue.",
+    "Actual binary assets (images) are embedded as base64 data URIs directly inside dolphin-rescue.jsx, keeping the game a single self-contained file. This manifest stores metadata and provenance, not the raw asset data itself.",
+    "type values: 'image' (uploaded raster/vector file), 'procedural-svg' (drawn in code with SVG paths/shapes), 'procedural-css' (drawn with CSS), 'procedural-audio' (synthesized with the Web Audio API), 'audio-file' (an uploaded sound file).",
+    "status values: 'active' (currently used in the game), 'pending' (uploaded but not yet wired in), 'replaced' (superseded by a newer asset, kept for history).",
+    "Workflow: when a new asset is uploaded, add an entry here under the right category, then wire the corresponding constant/component into dolphin-rescue.jsx and flip status to 'active'."
+  ],
+  "categories": {
+    "dolphins": [
+      {
+        "id": "dolphin-adult",
+        "name": "Adult Dolphin",
+        "type": "image",
+        "format": "png",
+        "status": "active",
+        "constant": "DOLPHIN_IMG",
+        "usedIn": [
+          "Dolphin component (scale=1) - persistent hero character across all phases"
+        ],
+        "description": "User-uploaded cartoon dolphin: bold black outlines, two-tone blue body, pale belly stripe. Background removed via border flood-fill (not a global whiteness threshold) so interior white details - eye whites, belly highlight - stay opaque instead of turning transparent, then cropped to bounding box before embedding.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "dolphin-baby",
+        "name": "Baby Dolphin",
+        "type": "image",
+        "format": "png",
+        "status": "active",
+        "constant": "DOLPHIN_BABY_IMG",
+        "usedIn": [
+          "CelebrationPhase - orbits the adult dolphin, then settles beside it"
+        ],
+        "description": "User-uploaded cartoon dolphin, same friendly style as the adult (bold black outlines, two-tone blue body, pale belly, blush cheeks). Background/checkerboard-preview pattern removed via connected-component cleanup, cropped to bounding box before embedding.",
+        "dateAdded": "2026-07-02"
+      }
+    ],
+    "fish": [
+      {
+        "id": "fish-generic",
+        "name": "Generic Feeding Fish",
+        "type": "procedural-svg",
+        "status": "active",
+        "constant": "Fish component (inline SVG)",
+        "usedIn": [
+          "FeedingPhase - the draggable fish"
+        ],
+        "description": "Simple hand-drawn body/tail/eye shape, recolored per spawn from FISH_PALETTE (6 color variants: red, orange, yellow, green, blue, purple).",
+        "dateAdded": "2026-07-02"
+      }
+    ],
+    "oceanObjects": [
+      {
+        "id": "seaweed-strand",
+        "name": "Seaweed Strand",
+        "type": "procedural-svg",
+        "status": "active",
+        "constant": "SeaweedField component",
+        "usedIn": [
+          "SeaweedRescuePhase - 3 tappable strands covering the dolphin"
+        ],
+        "description": "Wavy S-curve SVG path, swaying via CSS animation. Same shape reused 3x via seaweedConfigs.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "coral-small",
+        "name": "Small Coral Bumps",
+        "type": "procedural-svg",
+        "status": "active",
+        "constant": "inline circles in background <g>",
+        "usedIn": [
+          "Persistent ocean floor decoration"
+        ],
+        "description": "3 small pink/orange circles along the sand floor.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "sand-floor",
+        "name": "Sand Floor",
+        "type": "procedural-svg",
+        "status": "active",
+        "constant": "inline <path> in background",
+        "usedIn": [
+          "Persistent ocean floor"
+        ],
+        "description": "Tan wavy path across the bottom of the scene.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "sun-glow",
+        "name": "Sun Glow",
+        "type": "procedural-svg",
+        "status": "active",
+        "constant": "sunGlow radial gradient",
+        "usedIn": [
+          "Persistent background ambiance, top-right"
+        ],
+        "description": "Soft yellow radial glow.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "treasure-chest",
+        "name": "Treasure Chest",
+        "type": "procedural-svg",
+        "status": "active",
+        "constant": "TreasureChest component",
+        "usedIn": [
+          "TreasureChestPhase - rises beneath the baby dolphin and opens to reveal gems"
+        ],
+        "description": "Wooden chest with a hinged lid that rotates open via CSS.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "gem-generic",
+        "name": "Treasure Gem",
+        "type": "procedural-svg",
+        "status": "active",
+        "constant": "Gem component (GEM_PALETTE: ruby, sapphire, emerald, amethyst, citrine)",
+        "usedIn": [
+          "TreasureChestPhase - 5 draggable gems that pop out of the open chest"
+        ],
+        "description": "Faceted diamond shape, 5 color variants. Now draggable (not tappable): the player drags each gem into the color-matched box at the bottom of the screen. Wrong box or missed drop springs the gem back to its spot with no penalty; a correct match glides the gem into the box and removes it.",
+        "dateAdded": "2026-07-02"
+      }
+    ],
+    "effects": [
+      {
+        "id": "particle-burst",
+        "name": "Particle Burst",
+        "type": "procedural-css",
+        "status": "active",
+        "constant": "ParticleBurst component",
+        "usedIn": [
+          "SeaweedRescuePhase - rescue celebration (circles)",
+          "FeedingPhase - reward burst on each fish eaten (circles)",
+          "CelebrationPhase - new friend confetti (rects + circles)"
+        ],
+        "description": "Configurable circle/rect particles radiating from a point, colored from RAINBOW_COLORS.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "heart-burst",
+        "name": "Heart Burst",
+        "type": "procedural-css",
+        "status": "active",
+        "constant": "HeartBurst component",
+        "usedIn": [
+          "FeedingPhase - floats up when a fish is eaten"
+        ],
+        "description": "Row of \ud83d\udc96 emoji that float and fade upward.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "ambient-bubble",
+        "name": "Ambient Bubbles",
+        "type": "procedural-css",
+        "status": "active",
+        "constant": "AmbientBubbles component",
+        "usedIn": [
+          "Persistent background ambiance across all phases"
+        ],
+        "description": "Small translucent circles slowly rising from the bottom of the stage.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "rainbow-arc",
+        "name": "Rainbow Arc",
+        "type": "procedural-svg",
+        "status": "active",
+        "constant": "RainbowArc component",
+        "usedIn": [
+          "Shown after the dolphin is freed in SeaweedRescuePhase, persists through later phases"
+        ],
+        "description": "Six nested colored arcs.",
+        "dateAdded": "2026-07-02"
+      }
+    ],
+    "ui": [
+      {
+        "id": "title-pill",
+        "name": "Title Pill",
+        "type": "procedural-css",
+        "status": "active",
+        "constant": "TitlePill component",
+        "usedIn": [
+          "Every phase - top-of-screen phase title"
+        ],
+        "description": "Rounded white pill, bold navy text.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "message-banner",
+        "name": "Message Banner",
+        "type": "procedural-css",
+        "status": "active",
+        "constant": "MessageBanner component",
+        "usedIn": [
+          "IntroPhase, SeaweedRescuePhase, CelebrationPhase"
+        ],
+        "description": "Yellow rounded banner for celebratory/instructional text, wraps up to ~82% stage width.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "action-button",
+        "name": "Action Button",
+        "type": "procedural-css",
+        "status": "active",
+        "constant": "ActionButton component",
+        "usedIn": [
+          "IntroPhase (Start), NextRescuePhase (Rescue Another Dolphin)"
+        ],
+        "description": "Large blue rounded touch-friendly button.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "progress-pill",
+        "name": "Progress Pill",
+        "type": "procedural-css",
+        "status": "active",
+        "constant": "ProgressPill component",
+        "usedIn": [
+          "FeedingPhase - top-right fish counter"
+        ],
+        "description": "\ud83d\udc1f X / 5 Fish Fed counter, small white pill.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "gem-box",
+        "name": "Gem Drop Box",
+        "type": "procedural-css",
+        "status": "active",
+        "constant": "GemBox component",
+        "usedIn": [
+          "TreasureChestPhase - 5 color-matched boxes at the bottom of the stage, one per gem color"
+        ],
+        "description": "Rounded box outlined in a gem's color; fills solid with a checkmark once that gem is correctly dropped in.",
+        "dateAdded": "2026-07-02"
+      }
+    ],
+    "sounds": [
+      {
+        "id": "sfx-nom",
+        "name": "Nom (fish eaten)",
+        "type": "procedural-audio",
+        "status": "active",
+        "constant": "playNomSound()",
+        "usedIn": [
+          "FeedingPhase - plays when a fish reaches the dolphin's mouth"
+        ],
+        "description": "Short synthesized rising-then-falling sine blip via the Web Audio API. No audio file - generated at runtime, so it never needs to be embedded or hosted.",
+        "dateAdded": "2026-07-02"
+      },
+      {
+        "id": "sfx-gem-chime",
+        "name": "Chime (gem collected)",
+        "type": "procedural-audio",
+        "status": "active",
+        "constant": "playChimeSound()",
+        "usedIn": [
+          "TreasureChestPhase - plays when a gem is tapped"
+        ],
+        "description": "Three-note ascending sparkle chime via the Web Audio API, no audio file needed.",
+        "dateAdded": "2026-07-02"
+      }
+    ]
+  }
+}
